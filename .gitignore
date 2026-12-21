@@ -6,3 +6,6 @@ venv/
 .venv/
 env/
 .env/
+
+docs/.obsidian/workspace*.json
+docs/personal-notes.md

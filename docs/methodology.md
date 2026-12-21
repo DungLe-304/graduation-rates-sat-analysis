@@ -134,7 +134,16 @@ The interaction term is **not statistically significant** (p = 0.175 > 0.05). We
 
 ### Regression Diagnostics
 
-Residuals vs. Fitted, Q-Q plots, and Cook's Distance were inspected for each model. No severe violations of linearity, homoscedasticity, or normality were detected. No high-leverage outliers with disproportionate influence were identified (all Cook's Distance values < 0.5).
+Residuals vs. Fitted and Q-Q plots were inspected for the interaction model and show no severe violations of linearity, homoscedasticity, or normality. Cook's Distance was computed for every model:
+
+| Model | Largest Cook's Distance | School |
+|-------|-------------------------|--------|
+| Additive | 0.21 | United States Military Academy |
+| Interaction | 0.37 | University of Missouri at Rolla |
+| Public only | 0.75 | University of Missouri at Rolla |
+| Private only | 0.25 | California Institute of Technology |
+
+University of Missouri at Rolla (SAT 1202, graduation rate 49%) has a strong influence on the public-only slope and on the interaction test. Without it, the additive gap barely changes (−17.1 points, p < 0.001), but the interaction p-value falls from 0.175 to 0.034. There is no reason to treat this record as an error, so it stays in the analysis. The main result is robust to it; the non-significant interaction is not, and should be read with caution.
 
 ### Sensitivity Analysis
 

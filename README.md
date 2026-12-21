@@ -61,7 +61,7 @@ The interaction term (slope difference between sectors) yielded **p = 0.175**, i
 | `sat_total` | INTEGER | SAT Math + Verbal combined score |
 | `sat_imputed` | INTEGER | `1` = SAT was estimated from ACT conversion |
 
-> **Note on imputation:** 5 colleges reported ACT scores only. SAT equivalents were estimated using published concordance tables. A sensitivity analysis excluding imputed records is included in the notebook and yields consistent results.
+> **Note on imputation:** 9 colleges (7 public, 2 private) have SAT scores imputed from ACT. SAT equivalents were estimated using published concordance tables. A sensitivity analysis excluding all 9 (n = 38) is included in the notebook and yields consistent results.
 
 ---
 

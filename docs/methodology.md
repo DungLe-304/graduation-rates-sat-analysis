@@ -24,7 +24,7 @@ Data were collected for 47 U.S. institutions, covering:
 Raw data were loaded from `GradRates.xlsx`. The following steps were applied:
 
 1. **Column standardization** — renamed columns to `snake_case` for consistency
-2. **SAT imputation** — five institutions reported ACT-only scores; SAT equivalents were estimated using published SAT–ACT concordance tables (College Board, 2018). These records are flagged with `sat_imputed = 1`
+2. **SAT imputation** — nine institutions (7 public, 2 private) have SAT scores imputed from ACT; SAT equivalents were estimated using published SAT–ACT concordance tables (College Board, 2018). These records are flagged with `sat_imputed = 1`
 3. **Outlier inspection** — no records were removed; all values fell within plausible ranges
 
 Cleaned data exported to `data/grad_rates_clean.csv`.
@@ -76,7 +76,7 @@ The interaction term coefficient (`sat_total:sector`) captures the slope differe
 
 ### 4.4 Sensitivity Analysis
 
-To assess robustness, the full analysis was repeated excluding the five records with imputed SAT values (`sat_imputed = 1`). Results were compared to the full-sample analysis.
+To assess robustness, the full analysis was repeated excluding all nine records with imputed SAT values (`sat_imputed = 1`). Results were compared to the full-sample analysis.
 
 ---
 
@@ -114,7 +114,17 @@ Residuals vs. Fitted, Q-Q plots, and Cook's Distance were inspected for each mod
 
 ### Sensitivity Analysis
 
-Excluding imputed records (n = 42) yielded consistent direction and magnitude of coefficients, supporting the robustness of findings to the imputation assumption.
+Excluding all nine imputed records (n = 38: 13 public, 25 private) gave coefficients with the same direction and similar magnitude:
+
+| Quantity | Full sample (n = 47) | Observed SAT only (n = 38) |
+|----------|----------------------|----------------------------|
+| Public: r (p-value) | 0.701 (0.0006) | 0.719 (0.0057) |
+| Public: slope | +0.1040 | +0.1082 |
+| Private: r (p-value) | 0.572 (0.0018) | 0.553 (0.0042) |
+| Private: slope | +0.0617 | +0.0581 |
+| Interaction p-value | 0.175 | 0.163 |
+
+The findings do not depend on the imputed scores.
 
 ---
 
@@ -124,7 +134,7 @@ Excluding imputed records (n = 42) yielded consistent direction and magnitude of
 
 2. **Cross-sectional design** — This analysis is observational and cross-sectional. Causal claims about SAT scores *causing* higher graduation rates are not supported.
 
-3. **SAT imputation** — Concordance-based ACT-to-SAT conversion introduces measurement error for the five affected institutions.
+3. **SAT imputation** — Concordance-based ACT-to-SAT conversion introduces measurement error for the nine affected institutions.
 
 4. **Omitted variables** — Many institutional factors correlated with both SAT scores and graduation rates (selectivity, endowment, student support services) are not included. Coefficients should not be interpreted as causal effects.
 

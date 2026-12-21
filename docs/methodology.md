@@ -8,7 +8,8 @@
 
 ## 1. Research Question
 
-Does the relationship between SAT scores and 6-year graduation rates differ significantly between public and private U.S. colleges? Specifically, we test whether institutional sector (public vs. private) moderates the association between standardized test performance and graduation outcomes.
+1. At the same SAT score, do public and private U.S. colleges have different 6-year graduation rates?
+2. Does the relationship between SAT scores and graduation rates differ between the two sectors? That is, does institutional sector moderate the association?
 
 ---
 
@@ -66,7 +67,17 @@ graduation_rate ~ sat_total    [Private only]
 
 This allows comparison of intercepts and slopes across sectors without imposing any interaction constraint.
 
-### 4.3 ANCOVA-Style Interaction Model
+### 4.3 Additive Model (Main Analysis)
+
+A single model with a common SAT slope and a sector term was fit to all 47 schools:
+
+```
+graduation_rate ~ sat_total + sector
+```
+
+The sector coefficient is the difference in graduation rate between public and private institutions at the same SAT score. The model assumes equal slopes, which Section 4.4 tests.
+
+### 4.4 ANCOVA-Style Interaction Model
 
 A single model with an interaction term was fit to formally test whether the slopes differ across sectors:
 
@@ -76,13 +87,24 @@ graduation_rate ~ sat_total + sector + sat_total:sector
 
 The interaction term coefficient (`sat_total:sector`) captures the slope difference between public and private institutions. A significant p-value (< 0.05) would indicate that sector moderates the SAT–graduation relationship.
 
-### 4.4 Sensitivity Analysis
+### 4.5 Sensitivity Analysis
 
 To assess robustness, the full analysis was repeated excluding all nine records with imputed SAT values (`sat_imputed = 1`). Results were compared to the full-sample analysis.
 
 ---
 
 ## 5. Results
+
+### Main Result: Additive Model
+
+| Term | Coefficient | 95% CI | p-value |
+|------|-------------|--------|---------|
+| `sector[Public]` | −18.51 | −26.76 to −10.25 | < 0.001 |
+| `sat_total` | +0.0756 | +0.0463 to +0.1049 | < 0.001 |
+
+R² = 0.589, n = 47.
+
+**At the same SAT score, public colleges graduate about 18.5 percentage points fewer students than private colleges (p < 0.001).**
 
 ### Pearson Correlation
 
@@ -100,7 +122,7 @@ Both correlations are statistically significant (α = 0.05), indicating a meanin
 | Public | −51.385 | +0.1040 | Each +1 SAT point → +0.104 pp graduation rate |
 | Private | +8.939 | +0.0617 | Each +1 SAT point → +0.062 pp graduation rate |
 
-The public model's steeper slope suggests that SAT scores are more predictive of graduation outcomes among public institutions.
+The public slope is steeper in this sample, but the interaction test below shows that the difference is not statistically significant.
 
 ### Interaction Test
 
@@ -124,6 +146,7 @@ Excluding all nine imputed records (n = 38: 13 public, 25 private) gave coeffici
 | Public: slope | +0.1040 | +0.1082 |
 | Private: r (p-value) | 0.572 (0.0018) | 0.553 (0.0042) |
 | Private: slope | +0.0617 | +0.0581 |
+| Additive model: public gap (p-value) | −18.51 (< 0.001) | −17.06 (0.0013) |
 | Interaction p-value | 0.175 | 0.163 |
 
 The findings do not depend on the imputed scores.
@@ -148,7 +171,9 @@ The findings do not depend on the imputed scores.
 
 ## 7. Conclusion
 
-SAT total scores are significantly positively associated with 6-year graduation rates in both public and private U.S. colleges. The association is descriptively stronger among public institutions (r = 0.70 vs. r = 0.57), and the public-sector regression model shows a steeper slope. However, a formal test of the slope difference (ANCOVA interaction, p = 0.175) does not reach statistical significance, leaving open the question of whether sector truly moderates this relationship — a question better addressed with a larger dataset.
+At the same SAT score, public colleges in this sample graduate about 18.5 percentage points fewer students than private colleges (additive model, p < 0.001). The gap remains when the nine schools with imputed SAT scores are excluded (−17.1 points, p = 0.001). SAT total is positively associated with 6-year graduation rates in both sectors.
+
+The SAT slope is steeper among public colleges in this sample, but the difference is not statistically significant (interaction p = 0.175), so the data do not show that sector changes the SAT–graduation relationship. The design is observational: the gap may reflect factors that were not measured, not sector itself.
 
 ---
 

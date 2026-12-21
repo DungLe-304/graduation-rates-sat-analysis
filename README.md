@@ -6,41 +6,47 @@
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
 
-An end-to-end statistical analysis pipeline examining the relationship between SAT scores and graduation rates across 47 U.S. colleges, segmented by institutional sector (public vs. private). The project covers data cleaning, exploratory analysis, OLS regression modeling, ANCOVA-style interaction testing, and SQL-based data exploration.
+An end-to-end statistical analysis pipeline examining the relationship between SAT scores and graduation rates across 47 U.S. colleges, segmented by institutional sector (public vs. private). The project covers data cleaning, exploratory analysis, OLS regression modeling, an additive model with sector, ANCOVA-style interaction testing, and SQL-based data exploration.
 
 ---
 
 ## 🎯 Research Question
 
-> **Does the relationship between SAT scores and graduation rates differ significantly between public and private institutions?**
+> **At the same SAT score, do public and private colleges have different graduation rates? And does the relationship between SAT scores and graduation rates differ between the two sectors?**
 
 ---
 
 ## 🔑 Key Findings
 
-### Correlation (SAT Total vs. Graduation Rate)
+### Main result: a large public–private gap at the same SAT
 
-| Sector | r | p-value | Interpretation |
-|--------|---|---------|----------------|
-| Public | 0.701 | 0.0006 | Strong, highly significant |
-| Private | 0.572 | 0.0018 | Moderate, significant |
+> **At the same SAT score, public colleges graduate about 18.5 percentage points fewer students than private colleges (p < 0.001).**
 
-Both sectors show a statistically significant positive correlation, but the relationship is stronger among public institutions.
+Model: `graduation_rate ~ sat_total + sector` (n = 47, R² = 0.589)
 
-### OLS Regression Models
+| Term | Estimate | 95% CI | p-value |
+|------|----------|--------|---------|
+| Public (vs. private) | −18.51 pp | −26.8 to −10.3 | < 0.001 |
+| SAT total (per point) | +0.0756 pp | +0.046 to +0.105 | < 0.001 |
 
-| Sector | Intercept | Slope (per SAT point) |
-|--------|-----------|-----------------------|
-| Public | −51.39 | +0.1040 |
-| Private | +8.94 | +0.0617 |
+Without the 9 schools whose SAT was imputed (n = 38), the gap is −17.1 pp (p = 0.001). This is an association in observational data, not proof that sector causes the gap.
 
-Public colleges show a steeper slope: each additional SAT point associates with a larger gain in graduation rate compared to private colleges.
-
-### Interaction Test (ANCOVA-style)
+### The slopes do not differ significantly
 
 Model: `graduation_rate ~ sat_total * sector`
 
-The interaction term (slope difference between sectors) yielded **p = 0.175**, indicating the difference in slopes is **not statistically significant** at α = 0.05. While descriptive differences exist, we cannot reject the null hypothesis of equal slopes.
+The interaction term (the difference in SAT slope between sectors) is **not statistically significant** (p = 0.175). The data do not show that SAT relates to graduation rates differently in public and private colleges.
+
+### Within each sector
+
+Higher SAT scores go with higher graduation rates in both sectors:
+
+| Sector | n | r | p-value | Intercept | Slope (per SAT point) |
+|--------|---|---|---------|-----------|-----------------------|
+| Public | 20 | 0.701 | 0.0006 | −51.39 | +0.1040 |
+| Private | 27 | 0.572 | 0.0018 | +8.94 | +0.0617 |
+
+The public slope is steeper in this sample, but, as the interaction test shows, not significantly so.
 
 ---
 

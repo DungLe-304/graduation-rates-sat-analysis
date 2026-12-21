@@ -111,7 +111,7 @@ graduation-rates-sat-analysis/
 ### Prerequisites
 
 - Python 3.9+
-- Jupyter Lab
+- Jupyter Lab (installed from `requirements.txt`)
 
 ### Setup
 
@@ -128,13 +128,19 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 # (Optional) Regenerate the SQL seed file from source data
-python3 src/generate_sql.py
+python3 src/generate_sql.py --input data/GradRates.xlsx --output sql/grad_rates.sql
 
 # Launch the analysis notebook
-jupyter lab
+jupyter lab notebooks/analysis.ipynb
 ```
 
-Then open `notebooks/analysis.ipynb` and run all cells.
+Then run all cells. The notebook reads `data/grad_rates_clean.csv` and writes its figures to `figures/`, using paths relative to the repository.
+
+To run it without opening Jupyter:
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace notebooks/analysis.ipynb
+```
 
 ---
 

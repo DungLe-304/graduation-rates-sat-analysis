@@ -1,20 +1,25 @@
 """Generate a SQL seed file from the GradRates.xlsx spreadsheet.
 
-Usage:
+Usage (the paths below are the defaults):
+  python src/generate_sql.py
   python src/generate_sql.py --input data/GradRates.xlsx --output sql/grad_rates.sql
 """
 
 import argparse
+from pathlib import Path
+
 import pandas as pd
 import numpy as np
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
 
 def sql_escape(s: str) -> str:
     return s.replace("'", "''")
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--input", required=True, help="Path to GradRates.xlsx")
-    ap.add_argument("--output", required=True, help="Path to write .sql file")
+    ap.add_argument("--input", default=REPO_ROOT / "data" / "GradRates.xlsx", help="Path to GradRates.xlsx")
+    ap.add_argument("--output", default=REPO_ROOT / "sql" / "grad_rates.sql", help="Path to write .sql file")
     args = ap.parse_args()
 
     df = pd.read_excel(args.input)

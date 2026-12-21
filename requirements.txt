@@ -1,9 +1,13 @@
-pandas
-numpy
-matplotlib
-scipy
-statsmodels
-openpyxl
-nbformat
-plotly
-jupyterlab
+# Tested on Python 3.9, 3.12 and 3.13. numpy and scipy need two pins because
+# their last releases for Python 3.9 have no wheels for Python 3.13.
+pandas==2.3.3
+numpy==2.0.2; python_version < "3.13"
+numpy==2.2.6; python_version >= "3.13"
+matplotlib==3.9.4
+scipy==1.13.1; python_version < "3.13"
+scipy==1.15.3; python_version >= "3.13"
+statsmodels==0.14.6
+openpyxl==3.1.5
+nbformat==5.10.4
+plotly==7.1.0
+jupyterlab==4.5.11

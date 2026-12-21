@@ -1,7 +1,7 @@
 # Graduation Rates vs. SAT Scores — Public vs. Private Colleges
 
 [![CI](https://github.com/DungLe-304/graduation-rates-sat-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/DungLe-304/graduation-rates-sat-analysis/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/Python-3.9%2B-blue?logo=python)
+![Python](https://img.shields.io/badge/Python-3.9%E2%80%933.13-blue?logo=python)
 ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter)
 ![SQL](https://img.shields.io/badge/SQL-SQLite-lightgrey?logo=sqlite)
 ![License](https://img.shields.io/badge/License-MIT-green)
@@ -138,7 +138,7 @@ graduation-rates-sat-analysis/
 
 ### Prerequisites
 
-- Python 3.9+
+- Python 3.9 to 3.13 (the pinned versions do not install on 3.14)
 - Jupyter Lab (installed from `requirements.txt`)
 
 ### Setup

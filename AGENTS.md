@@ -11,7 +11,7 @@ sector, and a small SQLite layer. Goals and scope: `docs/project-brief.md`.
 Full statistical write-up: `docs/methodology.md`.
 
 ## Tech stack & commands
-Python 3.9+ (pandas, statsmodels, scipy, matplotlib, plotly), Jupyter, SQLite.
+Python 3.9 to 3.13 (pandas, statsmodels, scipy, matplotlib, plotly), Jupyter, SQLite.
 Run everything from the repo root.
 
 ```bash
@@ -59,6 +59,7 @@ files unchanged.
 - Commit messages use `type: summary` (`fix:`, `feat:`, `docs:`, `chore:`).
 - The SQL table is named `grad_rates`. SQL is tested on SQLite only; do not
   claim support for another database without testing it.
+- Dependencies are pinned. A new pin must install on both Python 3.9 and 3.13.
 - Use paths relative to the repo. No machine- or Colab-specific paths.
 - Numbers in `README.md` and `docs/methodology.md` must match the output of
   the executed notebook. Change them together.

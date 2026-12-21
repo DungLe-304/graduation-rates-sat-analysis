@@ -59,9 +59,9 @@ The interaction term (slope difference between sectors) yielded **p = 0.175**, i
 | `sector` | TEXT | `Public` or `Private` |
 | `graduation_rate` | REAL | 6-year graduation rate (%) |
 | `sat_total` | INTEGER | SAT Math + Verbal combined score |
-| `sat_imputed` | INTEGER | `1` = SAT was estimated from ACT conversion |
+| `sat_imputed` | INTEGER | `1` = SAT was imputed from the average ACT score in the source |
 
-> **Note on imputation:** 9 colleges (7 public, 2 private) have SAT scores imputed from ACT. SAT equivalents were estimated using published concordance tables. A sensitivity analysis excluding all 9 (n = 38) is included in the notebook and yields consistent results.
+> **Note on imputation:** 9 colleges (7 public, 2 private) have SAT scores imputed from ACT. The imputation comes from the original data source, which marks these rows with `*` and the note "*imputed from average ACT score". It does not say how the conversion was done. A sensitivity analysis excluding all 9 (n = 38) is included in the notebook and yields consistent results.
 
 ---
 

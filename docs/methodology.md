@@ -24,7 +24,7 @@ Data were collected for 47 U.S. institutions, covering:
 Raw data were loaded from `GradRates.xlsx`. The following steps were applied:
 
 1. **Column standardization** — renamed columns to `snake_case` for consistency
-2. **SAT imputation** — nine institutions (7 public, 2 private) have SAT scores imputed from ACT; SAT equivalents were estimated using published SAT–ACT concordance tables (College Board, 2018). These records are flagged with `sat_imputed = 1`
+2. **SAT imputation** — nine institutions (7 public, 2 private) have SAT scores imputed from ACT; The imputation was already present in the original data source, which marks these rows with `*` and the note "*imputed from average ACT score". The source does not document the conversion method. These records are flagged with `sat_imputed = 1`
 3. **Outlier inspection** — no records were removed; all values fell within plausible ranges
 
 Cleaned data exported to `data/grad_rates_clean.csv`.
@@ -134,7 +134,7 @@ The findings do not depend on the imputed scores.
 
 2. **Cross-sectional design** — This analysis is observational and cross-sectional. Causal claims about SAT scores *causing* higher graduation rates are not supported.
 
-3. **SAT imputation** — Concordance-based ACT-to-SAT conversion introduces measurement error for the nine affected institutions.
+3. **SAT imputation** — The source imputed SAT scores from average ACT scores by an undocumented method, which introduces measurement error for the nine affected institutions.
 
 4. **Omitted variables** — Many institutional factors correlated with both SAT scores and graduation rates (selectivity, endowment, student support services) are not included. Coefficients should not be interpreted as causal effects.
 

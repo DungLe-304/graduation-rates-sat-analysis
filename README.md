@@ -63,6 +63,12 @@ The interaction term (slope difference between sectors) yielded **p = 0.175**, i
 
 > **Note on imputation:** 9 colleges (7 public, 2 private) have SAT scores imputed from ACT. The imputation comes from the original data source, which marks these rows with `*` and the note "*imputed from average ACT score". It does not say how the conversion was done. A sensitivity analysis excluding all 9 (n = 38) is included in the notebook and yields consistent results.
 
+### ⚠️ Data Limitations
+
+- **Old data, old SAT scale.** The data are from the mid-1990s and use the SAT scale in place before the 1995 recentering. These scores are **not comparable with current SAT scores**, so the models must not be used to predict graduation rates from a current score.
+- **Undated source.** The spreadsheet itself does not state a year.
+- **Small, observational sample.** 47 colleges, with no controls beyond SAT and sector. The results are associations, not causal effects.
+
 ---
 
 ## 📊 Figures
@@ -148,7 +154,7 @@ Compatible with SQLite, PostgreSQL, and MySQL.
 - **Scale to 500+ institutions** using the [IPEDS API](https://nces.ed.gov/ipeds/) for nationally representative analysis
 - **Expand feature set** — endowment per student, student-to-faculty ratio, admission rate, Pell grant percentage
 - **Compare across years** — longitudinal analysis to detect trends (2010–2023)
-- **Prediction API** — wrap the regression model in a lightweight FastAPI endpoint
+- **Prediction API** — refit on current-scale SAT data, then wrap the model in a lightweight FastAPI endpoint
 - **Classification framing** — predict whether a college exceeds the national median graduation rate
 
 ---

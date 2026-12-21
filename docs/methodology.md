@@ -20,6 +20,8 @@ Data were collected for 47 U.S. institutions, covering:
 - Combined SAT score (Math + Verbal)
 - Institutional sector (Public / Private)
 
+The data are from the mid-1990s, and SAT scores are on the scale used before the 1995 recentering (see Section 6).
+
 ### Data Cleaning
 Raw data were loaded from `GradRates.xlsx`. The following steps were applied:
 
@@ -138,7 +140,9 @@ The findings do not depend on the imputed scores.
 
 4. **Omitted variables** — Many institutional factors correlated with both SAT scores and graduation rates (selectivity, endowment, student support services) are not included. Coefficients should not be interpreted as causal effects.
 
-5. **Temporal scope** — Data represent a single time point; trends over time are not captured.
+5. **Temporal scope** — The data are from the mid-1990s and represent a single period; trends over time are not captured. The source spreadsheet does not state a year.
+
+6. **SAT scale** — Scores are on the scale used before the 1995 recentering. They are not comparable with current SAT scores, so no prediction is made for any institution from its current score.
 
 ---
 

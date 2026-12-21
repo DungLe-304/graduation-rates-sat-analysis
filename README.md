@@ -50,7 +50,7 @@ The interaction term (slope difference between sectors) yielded **p = 0.175**, i
 |------|-------------|
 | `data/GradRates.xlsx` | Raw dataset (47 colleges) |
 | `data/grad_rates_clean.csv` | Cleaned, analysis-ready CSV |
-| `sql/grad_rates.sql` | SQL seed file (CREATE TABLE + INSERT) |
+| `sql/grad_rates.sql` | SQL seed file (`grad_rates` table + INSERTs) |
 
 **Schema:**
 

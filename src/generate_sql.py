@@ -34,7 +34,7 @@ def main():
 
     lines = []
     lines.append("-- Graduation Rates vs SAT (seed data)")
-    lines.append("-- Compatible with SQLite (also works in PostgreSQL with small tweaks)")
+    lines.append("-- Tested on SQLite")
     lines.append("DROP TABLE IF EXISTS grad_rates;")
     lines.append("""CREATE TABLE grad_rates (
   college_id      INTEGER PRIMARY KEY AUTOINCREMENT,

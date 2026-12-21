@@ -2,7 +2,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue?logo=python)
 ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter)
-![SQL](https://img.shields.io/badge/SQL-SQLite%20%7C%20PostgreSQL-lightgrey?logo=postgresql)
+![SQL](https://img.shields.io/badge/SQL-SQLite-lightgrey?logo=sqlite)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
 
@@ -153,7 +153,11 @@ The `sql/` directory provides two files for database-oriented exploration:
 - **`grad_rates.sql`** — Creates the `grad_rates` table and seeds all 47 records
 - **`analysis_queries.sql`** — Ready-to-run analytical queries (sector averages, top performers, SAT bands, imputation sensitivity)
 
-Compatible with SQLite, PostgreSQL, and MySQL.
+Tested on SQLite. To run every query against an in-memory database:
+
+```bash
+cat sql/grad_rates.sql sql/analysis_queries.sql | sqlite3 -bail :memory:
+```
 
 ---
 

@@ -1,5 +1,5 @@
 -- Graduation Rates vs SAT (seed data)
--- Compatible with SQLite (also works in PostgreSQL with small tweaks)
+-- Tested on SQLite
 DROP TABLE IF EXISTS grad_rates;
 CREATE TABLE grad_rates (
   college_id      INTEGER PRIMARY KEY AUTOINCREMENT,

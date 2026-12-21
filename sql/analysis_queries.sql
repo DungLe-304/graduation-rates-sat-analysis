@@ -1,7 +1,7 @@
 -- =============================================================================
 -- analysis_queries.sql
 -- Analytical queries for the graduation-rates-sat-analysis dataset
--- Compatible with: SQLite, PostgreSQL, MySQL
+-- Tested on: SQLite
 -- Table: grad_rates (college_name, state, sector, graduation_rate, sat_total, sat_imputed)
 -- =============================================================================
 

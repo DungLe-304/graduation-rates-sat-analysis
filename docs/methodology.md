@@ -42,11 +42,10 @@ Separate scatter plots and summary statistics were computed for public and priva
 
 | Metric | Public (n=20) | Private (n=27) |
 |--------|--------------|----------------|
-| Mean graduation rate | — | — |
-| Mean SAT total | — | — |
-| Graduation rate range | — | — |
-
-*(See `notebooks/analysis.ipynb` for computed values.)*
+| Mean graduation rate (SD) | 49.1% (18.0) | 72.9% (16.0) |
+| Graduation rate range | 25–95% | 39–100% |
+| Mean SAT total (SD) | 966.6 (121.7) | 1036.4 (148.5) |
+| SAT total range | 785–1240 | 780–1410 |
 
 ---
 
@@ -128,7 +127,7 @@ The public slope is steeper in this sample, but the interaction test below shows
 
 | Term | Coefficient | p-value |
 |------|-------------|---------|
-| `sat_total:sector[Public]` | — | 0.175 |
+| `sat_total:sector[Public]` | +0.0423 | 0.175 |
 
 The interaction term is **not statistically significant** (p = 0.175 > 0.05). We fail to reject the null hypothesis that the slopes are equal across sectors. While public colleges exhibit a descriptively steeper slope, this difference is not reliably distinguishable from sampling variability given the current dataset size.
 

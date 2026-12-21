@@ -35,7 +35,7 @@ Without the 9 schools whose SAT was imputed (n = 38), the gap is −17.1 pp (p =
 
 Model: `graduation_rate ~ sat_total * sector`
 
-The interaction term (the difference in SAT slope between sectors) is **not statistically significant** (p = 0.175). The data do not show that SAT relates to graduation rates differently in public and private colleges.
+The interaction term (the difference in SAT slope between sectors) is **not statistically significant** (p = 0.175). The data do not show that SAT relates to graduation rates differently in public and private colleges. This test is sensitive to one school, University of Missouri at Rolla; the main result above is not (see [diagnostics](docs/methodology.md#regression-diagnostics)).
 
 ### Within each sector
 

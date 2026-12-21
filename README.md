@@ -1,5 +1,6 @@
 # Graduation Rates vs. SAT Scores — Public vs. Private Colleges
 
+[![CI](https://github.com/DungLe-304/graduation-rates-sat-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/DungLe-304/graduation-rates-sat-analysis/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue?logo=python)
 ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter)
 ![SQL](https://img.shields.io/badge/SQL-SQLite-lightgrey?logo=sqlite)
@@ -116,12 +117,15 @@ graduation-rates-sat-analysis/
 │   └── diagnostics.png         # Regression diagnostics (from the notebook)
 ├── notebooks/
 │   └── analysis.ipynb          # Full reproducible analysis
+├── scripts/
+│   └── verify_results.py       # Check: numbers in the docs vs. refitted models
 ├── sql/
 │   ├── grad_rates.sql          # Seed file (schema + data)
 │   └── analysis_queries.sql    # Analytical SQL queries
 ├── src/
 │   ├── clean_data.py           # Script: Excel → cleaned CSV
 │   └── generate_sql.py         # Script: Excel → SQL seed
+├── .github/workflows/ci.yml    # Runs the checks on every push and pull request
 ├── .gitignore
 ├── LICENSE
 ├── README.md
@@ -165,6 +169,12 @@ To run it without opening Jupyter:
 
 ```bash
 jupyter nbconvert --to notebook --execute --inplace notebooks/analysis.ipynb
+```
+
+To check that the key numbers quoted in this README and in `docs/methodology.md` match models refitted from the raw data:
+
+```bash
+python scripts/verify_results.py
 ```
 
 ---

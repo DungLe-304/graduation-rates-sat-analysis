@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    # Not ubuntu-latest: newer images may not offer Python 3.9
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.9"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Check the numbers quoted in the docs
+        run: python scripts/verify_results.py
+      - name: Check that the generated CSV and SQL seed are up to date
+        run: |
+          python src/clean_data.py
+          python src/generate_sql.py
+          git diff --exit-code -- data/grad_rates_clean.csv sql/grad_rates.sql
+      - name: Run every SQL query
+        run: |
+          sqlite3 --version
+          cat sql/grad_rates.sql sql/analysis_queries.sql | sqlite3 -bail :memory:

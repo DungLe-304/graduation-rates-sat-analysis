@@ -30,9 +30,12 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/analysis.ipynb
 
 # Run every SQL query against an in-memory database
 cat sql/grad_rates.sql sql/analysis_queries.sql | sqlite3 -bail :memory:
+
+# Check the key numbers in the docs against refitted models
+python3 scripts/verify_results.py
 ```
 
-There is no automated test suite. The last four commands are the checks: all
+There is no unit test suite. The last five commands are the checks: all
 must exit without errors, and regenerating the CSV and the seed must leave both
 files unchanged.
 
@@ -45,6 +48,8 @@ files unchanged.
 | `src/generate_sql.py` | Builds the SQL seed from the spreadsheet |
 | `sql/grad_rates.sql` | Generated seed. Change the script, not this file |
 | `sql/analysis_queries.sql` | Analytical queries on table `grad_rates` |
+| `scripts/verify_results.py` | Checks the quoted numbers. Update its patterns when rewording them |
+| `.github/workflows/ci.yml` | Runs the checks, except the notebook, on Python 3.9 |
 | `notebooks/analysis.ipynb` | Full analysis; writes the figures |
 | `figures/` | Generated PNGs used by the README |
 | `docs/` | Methodology, plus project memory (Obsidian vault) |

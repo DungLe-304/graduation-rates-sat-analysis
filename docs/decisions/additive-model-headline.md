@@ -31,6 +31,8 @@ Option 2. All 47 schools stay in the analysis.
 ## Consequences
 - The interaction is described as not significant, with a caution: without
   Rolla its p-value falls to 0.034.
+- Without United States Military Academy the same p-value rises to 0.58, so the
+  test depends on single schools in both directions.
 - "p < 0.001" applies only to the full sample, not to n = 38.
 
 See also: [[methodology]], [[pre-1995-sat-scale]]

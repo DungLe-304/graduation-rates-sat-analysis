@@ -35,11 +35,11 @@ Without the 9 schools whose SAT was imputed (n = 38), the gap is −17.1 pp (p =
 
 Model: `graduation_rate ~ sat_total * sector`
 
-The interaction term (the difference in SAT slope between sectors) is **not statistically significant** (p = 0.175). The data do not show that SAT relates to graduation rates differently in public and private colleges. This test is sensitive to one school, University of Missouri at Rolla; the main result above is not (see [diagnostics](docs/methodology.md#regression-diagnostics)).
+The interaction term (the difference in SAT slope between sectors) is **not statistically significant** (p = 0.175). The data do not show that SAT relates to graduation rates differently in public and private colleges. This test depends heavily on single schools: p falls to 0.034 without University of Missouri at Rolla and rises to 0.58 without United States Military Academy. The main result above does not: leaving out any one school keeps the gap between −17.1 and −20.7 pp (see [diagnostics](docs/methodology.md#regression-diagnostics)).
 
 ### Within each sector
 
-Higher SAT scores go with higher graduation rates in both sectors:
+Across all 47 schools, higher SAT scores go with higher graduation rates in both sectors, but the evidence is much weaker for public colleges:
 
 | Sector | n | r | p-value | Intercept | Slope (per SAT point) |
 |--------|---|---|---------|-----------|-----------------------|
@@ -48,9 +48,24 @@ Higher SAT scores go with higher graduation rates in both sectors:
 
 The public slope is steeper in this sample, but, as the interaction test shows, not significantly so.
 
+**The public correlation rests on two schools.** Without United States Military Academy and College of William and Mary, it falls to r = 0.230 (p = 0.36, n = 18). Only three of the 20 public schools have an SAT score above 1017, so this sample cannot establish the public relationship on its own. The private correlation stays significant when any one private school is left out (r from 0.51 to 0.62).
+
+### Example: Truman State University
+
+Truman State is a public university outside the dataset. The source gives its SAT score at the time of these data as 1190 (a rough equivalent of its mean ACT score, 26) and its actual graduation rate as 76%.
+
+| Model | Predicted | 95% prediction interval | Actual minus predicted |
+|-------|-----------|-------------------------|------------------------|
+| Public only | 72.3% | 41.6 to 103.1 | +3.7 pp |
+| Additive | 66.0% | 37.5 to 94.5 | +10.0 pp |
+
+Both intervals contain the actual rate, but they are so wide that one school says little about how good the models are.
+
 ---
 
 ## 📦 Data
+
+**Source:** STAT 190 Case Study #3, "College Graduation Rates" (Carol Thatcher, Truman State University, February 2025). The assignment describes the data as a sample of 20 public and 27 private institutions, and does not name an original source.
 
 | File | Description |
 |------|-------------|
@@ -72,7 +87,7 @@ The public slope is steeper in this sample, but, as the interaction test shows, 
 ### ⚠️ Data Limitations
 
 - **Old data, old SAT scale.** The data are from the mid-1990s and use the SAT scale in place before the 1995 recentering. These scores are **not comparable with current SAT scores**, so the models must not be used to predict graduation rates from a current score.
-- **Undated source.** The spreadsheet itself does not state a year.
+- **Undated source.** Neither the spreadsheet nor the assignment states a year. The mid-1990s date comes from the project author.
 - **Small, observational sample.** 47 colleges, with no controls beyond SAT and sector. The results are associations, not causal effects.
 
 ---

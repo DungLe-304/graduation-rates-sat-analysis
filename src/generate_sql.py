@@ -9,7 +9,8 @@ import argparse
 from pathlib import Path
 
 import pandas as pd
-import numpy as np
+
+from clean_data import load_clean
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -22,15 +23,7 @@ def main():
     ap.add_argument("--output", default=REPO_ROOT / "sql" / "grad_rates.sql", help="Path to write .sql file")
     args = ap.parse_args()
 
-    df = pd.read_excel(args.input)
-    df = df.dropna(subset=['College Name','Public (1)/ Private (2)','Graduation rate','Average SAT Math + Verbal']).copy()
-    df['sector'] = np.where(df['Public (1)/ Private (2)'] == 1.0, 'Public', 'Private')
-    df['sat_imputed'] = df['Unnamed: 5'].fillna('').astype(str).str.strip().eq('*').astype(int)
-    df = df.rename(columns={'College Name':'college_name',
-                            'State':'state',
-                            'Graduation rate':'graduation_rate',
-                            'Average SAT Math + Verbal':'sat_total'})
-    df = df[['college_name','state','sector','graduation_rate','sat_total','sat_imputed']]
+    df = load_clean(args.input)
 
     lines = []
     lines.append("-- Graduation Rates vs SAT (seed data)")

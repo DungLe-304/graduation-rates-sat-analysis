@@ -105,6 +105,7 @@ graduation-rates-sat-analysis/
 │   ├── grad_rates.sql          # Seed file (schema + data)
 │   └── analysis_queries.sql    # Analytical SQL queries
 ├── src/
+│   ├── clean_data.py           # Script: Excel → cleaned CSV
 │   └── generate_sql.py         # Script: Excel → SQL seed
 ├── .gitignore
 ├── LICENSE
@@ -135,7 +136,8 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 # Install dependencies
 pip install -r requirements.txt
 
-# (Optional) Regenerate the SQL seed file from source data
+# (Optional) Regenerate the cleaned CSV and the SQL seed file from source data
+python3 src/clean_data.py --input data/GradRates.xlsx --output data/grad_rates_clean.csv
 python3 src/generate_sql.py --input data/GradRates.xlsx --output sql/grad_rates.sql
 
 # Launch the analysis notebook

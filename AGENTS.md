@@ -19,6 +19,9 @@ Run everything from the repo root.
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
+# Regenerate the cleaned CSV from the spreadsheet
+python3 src/clean_data.py --input data/GradRates.xlsx --output data/grad_rates_clean.csv
+
 # Regenerate the SQL seed from the spreadsheet
 python3 src/generate_sql.py --input data/GradRates.xlsx --output sql/grad_rates.sql
 
@@ -29,14 +32,16 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/analysis.ipynb
 cat sql/grad_rates.sql sql/analysis_queries.sql | sqlite3 -bail :memory:
 ```
 
-There is no automated test suite. The last three commands are the checks: all
-must exit without errors, and regenerating the seed must leave `git diff` empty.
+There is no automated test suite. The last four commands are the checks: all
+must exit without errors, and regenerating the CSV and the seed must leave both
+files unchanged.
 
 ## Directory map
 | Path | Content |
 |------|---------|
 | `data/GradRates.xlsx` | Raw source. Never edit |
-| `data/grad_rates_clean.csv` | Cleaned data that the notebook reads |
+| `data/grad_rates_clean.csv` | Generated data that the notebook reads. Change the script, not this file |
+| `src/clean_data.py` | Cleans the spreadsheet and writes the CSV |
 | `src/generate_sql.py` | Builds the SQL seed from the spreadsheet |
 | `sql/grad_rates.sql` | Generated seed. Change the script, not this file |
 | `sql/analysis_queries.sql` | Analytical queries on table `grad_rates` |

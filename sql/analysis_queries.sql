@@ -85,8 +85,8 @@ ORDER BY MIN(sat_total);
 
 
 -- -----------------------------------------------------------------------------
--- 5. OUTPERFORMERS: Schools exceeding their sector's average graduation rate
---    Useful for identifying institutions that punch above their SAT weight
+-- 5. ABOVE SECTOR AVERAGE: Schools exceeding their sector's average graduation rate
+--    Does not adjust for SAT; query 7 compares schools at their SAT score
 -- -----------------------------------------------------------------------------
 WITH sector_avg AS (
     SELECT
@@ -124,9 +124,9 @@ ORDER BY sector;
 
 
 -- -----------------------------------------------------------------------------
--- 7. APPLIED PREDICTION CHECK
---    How many schools fall within ±5 percentage points of
---    the sector-specific regression prediction?
+-- 7. RESIDUALS from the sector-specific regressions
+--    Lists every school with its predicted graduation rate and residual
+--    (actual minus predicted), largest absolute residual first
 --
 --    Public model:  predicted = -51.385 + 0.103957 * sat_total
 --    Private model: predicted =   8.939 + 0.061701 * sat_total

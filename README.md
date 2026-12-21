@@ -63,7 +63,7 @@ The public slope is steeper in this sample, but, as the interaction test shows, 
 | Column | Type | Description |
 |--------|------|-------------|
 | `sector` | TEXT | `Public` or `Private` |
-| `graduation_rate` | REAL | 6-year graduation rate (%) |
+| `graduation_rate` | REAL | Graduation rate (%); the source does not state the time window |
 | `sat_total` | INTEGER | SAT Math + Verbal combined score |
 | `sat_imputed` | INTEGER | `1` = SAT was imputed from the average ACT score in the source |
 

@@ -8,7 +8,7 @@
 
 ## 1. Research Question
 
-1. At the same SAT score, do public and private U.S. colleges have different 6-year graduation rates?
+1. At the same SAT score, do public and private U.S. colleges have different graduation rates?
 2. Does the relationship between SAT scores and graduation rates differ between the two sectors? That is, does institutional sector moderate the association?
 
 ---
@@ -17,7 +17,7 @@
 
 ### Source
 Data were collected for 47 U.S. institutions, covering:
-- 6-year graduation rate (%)
+- Graduation rate (%). The source does not say whether this is a 4-, 5- or 6-year rate
 - Combined SAT score (Math + Verbal)
 - Institutional sector (Public / Private)
 
@@ -171,7 +171,7 @@ The findings do not depend on the imputed scores.
 
 ## 7. Conclusion
 
-At the same SAT score, public colleges in this sample graduate about 18.5 percentage points fewer students than private colleges (additive model, p < 0.001). The gap remains when the nine schools with imputed SAT scores are excluded (−17.1 points, p = 0.001). SAT total is positively associated with 6-year graduation rates in both sectors.
+At the same SAT score, public colleges in this sample graduate about 18.5 percentage points fewer students than private colleges (additive model, p < 0.001). The gap remains when the nine schools with imputed SAT scores are excluded (−17.1 points, p = 0.001). SAT total is positively associated with graduation rates in both sectors.
 
 The SAT slope is steeper among public colleges in this sample, but the difference is not statistically significant (interaction p = 0.175), so the data do not show that sector changes the SAT–graduation relationship. The design is observational: the gap may reflect factors that were not measured, not sector itself.
 

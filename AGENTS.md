@@ -52,7 +52,8 @@ files unchanged.
 | `.github/workflows/ci.yml` | Runs the checks, except the notebook, on Python 3.9 |
 | `notebooks/analysis.ipynb` | Full analysis; writes the figures |
 | `figures/` | Generated PNGs used by the README |
-| `docs/` | Methodology, plus project memory (Obsidian vault) |
+| `docs/` | Methodology, project brief and decisions (Obsidian vault) |
+| `docs/handoff.md`, `docs/devlog/`, `docs/ideas.md` | Working notes. Local only and ignored by Git: never commit them |
 
 ## Conventions & hard constraints
 - Code, comments, commit messages and `docs/` are in English.

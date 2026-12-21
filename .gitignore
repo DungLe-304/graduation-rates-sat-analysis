@@ -10,4 +10,10 @@ env/
 docs/.obsidian/workspace*.json
 docs/personal-notes.md
 
+# Working notes: local only
+docs/handoff.md
+docs/_handoff-template.md
+docs/ideas.md
+docs/devlog/
+
 reports/

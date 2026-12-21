@@ -28,4 +28,4 @@ None stated.
 - Every number in the README and [[methodology]] matches the notebook output.
 - Both figures are produced by the notebook.
 
-See also: [[handoff]], [[ideas]]
+See also: [[methodology]], [[additive-model-headline]]

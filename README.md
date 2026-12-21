@@ -2,45 +2,51 @@
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue?logo=python)
 ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter)
-![SQL](https://img.shields.io/badge/SQL-SQLite%20%7C%20PostgreSQL-lightgrey?logo=postgresql)
+![SQL](https://img.shields.io/badge/SQL-SQLite-lightgrey?logo=sqlite)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
 
-An end-to-end statistical analysis pipeline examining the relationship between SAT scores and graduation rates across 47 U.S. colleges, segmented by institutional sector (public vs. private). The project covers data cleaning, exploratory analysis, OLS regression modeling, ANCOVA-style interaction testing, and SQL-based data exploration.
+An end-to-end statistical analysis pipeline examining the relationship between SAT scores and graduation rates across 47 U.S. colleges, segmented by institutional sector (public vs. private). The project covers data cleaning, exploratory analysis, OLS regression modeling, an additive model with sector, ANCOVA-style interaction testing, and SQL-based data exploration.
 
 ---
 
 ## 🎯 Research Question
 
-> **Does the relationship between SAT scores and graduation rates differ significantly between public and private institutions?**
+> **At the same SAT score, do public and private colleges have different graduation rates? And does the relationship between SAT scores and graduation rates differ between the two sectors?**
 
 ---
 
 ## 🔑 Key Findings
 
-### Correlation (SAT Total vs. Graduation Rate)
+### Main result: a large public–private gap at the same SAT
 
-| Sector | r | p-value | Interpretation |
-|--------|---|---------|----------------|
-| Public | 0.701 | 0.0006 | Strong, highly significant |
-| Private | 0.572 | 0.0018 | Moderate, significant |
+> **At the same SAT score, public colleges graduate about 18.5 percentage points fewer students than private colleges (p < 0.001).**
 
-Both sectors show a statistically significant positive correlation, but the relationship is stronger among public institutions.
+Model: `graduation_rate ~ sat_total + sector` (n = 47, R² = 0.589)
 
-### OLS Regression Models
+| Term | Estimate | 95% CI | p-value |
+|------|----------|--------|---------|
+| Public (vs. private) | −18.51 pp | −26.8 to −10.3 | < 0.001 |
+| SAT total (per point) | +0.0756 pp | +0.046 to +0.105 | < 0.001 |
 
-| Sector | Intercept | Slope (per SAT point) |
-|--------|-----------|-----------------------|
-| Public | −51.39 | +0.1040 |
-| Private | +8.94 | +0.0617 |
+Without the 9 schools whose SAT was imputed (n = 38), the gap is −17.1 pp (p = 0.001). This is an association in observational data, not proof that sector causes the gap.
 
-Public colleges show a steeper slope: each additional SAT point associates with a larger gain in graduation rate compared to private colleges.
-
-### Interaction Test (ANCOVA-style)
+### The slopes do not differ significantly
 
 Model: `graduation_rate ~ sat_total * sector`
 
-The interaction term (slope difference between sectors) yielded **p = 0.175**, indicating the difference in slopes is **not statistically significant** at α = 0.05. While descriptive differences exist, we cannot reject the null hypothesis of equal slopes.
+The interaction term (the difference in SAT slope between sectors) is **not statistically significant** (p = 0.175). The data do not show that SAT relates to graduation rates differently in public and private colleges. This test is sensitive to one school, University of Missouri at Rolla; the main result above is not (see [diagnostics](docs/methodology.md#regression-diagnostics)).
+
+### Within each sector
+
+Higher SAT scores go with higher graduation rates in both sectors:
+
+| Sector | n | r | p-value | Intercept | Slope (per SAT point) |
+|--------|---|---|---------|-----------|-----------------------|
+| Public | 20 | 0.701 | 0.0006 | −51.39 | +0.1040 |
+| Private | 27 | 0.572 | 0.0018 | +8.94 | +0.0617 |
+
+The public slope is steeper in this sample, but, as the interaction test shows, not significantly so.
 
 ---
 
@@ -50,18 +56,24 @@ The interaction term (slope difference between sectors) yielded **p = 0.175**, i
 |------|-------------|
 | `data/GradRates.xlsx` | Raw dataset (47 colleges) |
 | `data/grad_rates_clean.csv` | Cleaned, analysis-ready CSV |
-| `sql/grad_rates.sql` | SQL seed file (CREATE TABLE + INSERT) |
+| `sql/grad_rates.sql` | SQL seed file (`grad_rates` table + INSERTs) |
 
 **Schema:**
 
 | Column | Type | Description |
 |--------|------|-------------|
 | `sector` | TEXT | `Public` or `Private` |
-| `graduation_rate` | REAL | 6-year graduation rate (%) |
+| `graduation_rate` | REAL | Graduation rate (%); the source does not state the time window |
 | `sat_total` | INTEGER | SAT Math + Verbal combined score |
-| `sat_imputed` | INTEGER | `1` = SAT was estimated from ACT conversion |
+| `sat_imputed` | INTEGER | `1` = SAT was imputed from the average ACT score in the source |
 
-> **Note on imputation:** 5 colleges reported ACT scores only. SAT equivalents were estimated using published concordance tables. A sensitivity analysis excluding imputed records is included in the notebook and yields consistent results.
+> **Note on imputation:** 9 colleges (7 public, 2 private) have SAT scores imputed from ACT. The imputation comes from the original data source, which marks these rows with `*` and the note "*imputed from average ACT score". It does not say how the conversion was done. A sensitivity analysis excluding all 9 (n = 38) is included in the notebook and yields consistent results.
+
+### ⚠️ Data Limitations
+
+- **Old data, old SAT scale.** The data are from the mid-1990s and use the SAT scale in place before the 1995 recentering. These scores are **not comparable with current SAT scores**, so the models must not be used to predict graduation rates from a current score.
+- **Undated source.** The spreadsheet itself does not state a year.
+- **Small, observational sample.** 47 colleges, with no controls beyond SAT and sector. The results are associations, not causal effects.
 
 ---
 
@@ -70,6 +82,8 @@ The interaction term (slope difference between sectors) yielded **p = 0.175**, i
 **Scatter plot with sector-specific regression fits:**
 
 ![Scatter with regression fits](figures/scatter_with_fits.png)
+
+Generated by section 5 of `notebooks/analysis.ipynb`.
 
 ---
 
@@ -83,8 +97,8 @@ graduation-rates-sat-analysis/
 ├── docs/
 │   └── methodology.md          # Analysis methodology & write-up
 ├── figures/
-│   ├── scatter_with_fits.png   # Main visualization
-│   └── diagnostics.png         # Visualization
+│   ├── scatter_with_fits.png   # Main visualization (from the notebook)
+│   └── diagnostics.png         # Regression diagnostics (from the notebook)
 ├── notebooks/
 │   └── analysis.ipynb          # Full reproducible analysis
 ├── sql/
@@ -105,7 +119,7 @@ graduation-rates-sat-analysis/
 ### Prerequisites
 
 - Python 3.9+
-- Jupyter Lab
+- Jupyter Lab (installed from `requirements.txt`)
 
 ### Setup
 
@@ -122,13 +136,19 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 # (Optional) Regenerate the SQL seed file from source data
-python3 src/generate_sql.py
+python3 src/generate_sql.py --input data/GradRates.xlsx --output sql/grad_rates.sql
 
 # Launch the analysis notebook
-jupyter lab
+jupyter lab notebooks/analysis.ipynb
 ```
 
-Then open `notebooks/analysis.ipynb` and run all cells.
+Then run all cells. The notebook reads `data/grad_rates_clean.csv` and writes its figures to `figures/`, using paths relative to the repository.
+
+To run it without opening Jupyter:
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace notebooks/analysis.ipynb
+```
 
 ---
 
@@ -139,7 +159,11 @@ The `sql/` directory provides two files for database-oriented exploration:
 - **`grad_rates.sql`** — Creates the `grad_rates` table and seeds all 47 records
 - **`analysis_queries.sql`** — Ready-to-run analytical queries (sector averages, top performers, SAT bands, imputation sensitivity)
 
-Compatible with SQLite, PostgreSQL, and MySQL.
+Tested on SQLite. To run every query against an in-memory database:
+
+```bash
+cat sql/grad_rates.sql sql/analysis_queries.sql | sqlite3 -bail :memory:
+```
 
 ---
 
@@ -148,7 +172,7 @@ Compatible with SQLite, PostgreSQL, and MySQL.
 - **Scale to 500+ institutions** using the [IPEDS API](https://nces.ed.gov/ipeds/) for nationally representative analysis
 - **Expand feature set** — endowment per student, student-to-faculty ratio, admission rate, Pell grant percentage
 - **Compare across years** — longitudinal analysis to detect trends (2010–2023)
-- **Prediction API** — wrap the regression model in a lightweight FastAPI endpoint
+- **Prediction API** — refit on current-scale SAT data, then wrap the model in a lightweight FastAPI endpoint
 - **Classification framing** — predict whether a college exceeds the national median graduation rate
 
 ---

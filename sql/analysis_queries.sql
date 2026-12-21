@@ -1,8 +1,8 @@
 -- =============================================================================
 -- analysis_queries.sql
 -- Analytical queries for the graduation-rates-sat-analysis dataset
--- Compatible with: SQLite, PostgreSQL, MySQL
--- Table: grad_rates (sector, graduation_rate, sat_total, sat_imputed)
+-- Tested on: SQLite
+-- Table: grad_rates (college_name, state, sector, graduation_rate, sat_total, sat_imputed)
 -- =============================================================================
 
 
@@ -41,6 +41,7 @@ ORDER BY sector;
 -- Public top 5
 SELECT
     'Public'                                    AS sector,
+    college_name,
     graduation_rate,
     sat_total,
     sat_imputed
@@ -52,6 +53,7 @@ LIMIT 5;
 -- Private top 5
 SELECT
     'Private'                                   AS sector,
+    college_name,
     graduation_rate,
     sat_total,
     sat_imputed
@@ -94,6 +96,7 @@ WITH sector_avg AS (
     GROUP BY sector
 )
 SELECT
+    g.college_name,
     g.sector,
     g.graduation_rate,
     g.sat_total,
@@ -129,6 +132,7 @@ ORDER BY sector;
 --    Private model: predicted =   8.939 + 0.061701 * sat_total
 -- -----------------------------------------------------------------------------
 SELECT
+    college_name,
     sector,
     graduation_rate,
     sat_total,

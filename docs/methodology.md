@@ -8,7 +8,8 @@
 
 ## 1. Research Question
 
-Does the relationship between SAT scores and 6-year graduation rates differ significantly between public and private U.S. colleges? Specifically, we test whether institutional sector (public vs. private) moderates the association between standardized test performance and graduation outcomes.
+1. At the same SAT score, do public and private U.S. colleges have different graduation rates?
+2. Does the relationship between SAT scores and graduation rates differ between the two sectors? That is, does institutional sector moderate the association?
 
 ---
 
@@ -16,15 +17,17 @@ Does the relationship between SAT scores and 6-year graduation rates differ sign
 
 ### Source
 Data were collected for 47 U.S. institutions, covering:
-- 6-year graduation rate (%)
+- Graduation rate (%). The source does not say whether this is a 4-, 5- or 6-year rate
 - Combined SAT score (Math + Verbal)
 - Institutional sector (Public / Private)
+
+The data are from the mid-1990s, and SAT scores are on the scale used before the 1995 recentering (see Section 6).
 
 ### Data Cleaning
 Raw data were loaded from `GradRates.xlsx`. The following steps were applied:
 
 1. **Column standardization** — renamed columns to `snake_case` for consistency
-2. **SAT imputation** — five institutions reported ACT-only scores; SAT equivalents were estimated using published SAT–ACT concordance tables (College Board, 2018). These records are flagged with `sat_imputed = 1`
+2. **SAT imputation** — nine institutions (7 public, 2 private) have SAT scores imputed from ACT; The imputation was already present in the original data source, which marks these rows with `*` and the note "*imputed from average ACT score". The source does not document the conversion method. These records are flagged with `sat_imputed = 1`
 3. **Outlier inspection** — no records were removed; all values fell within plausible ranges
 
 Cleaned data exported to `data/grad_rates_clean.csv`.
@@ -39,11 +42,10 @@ Separate scatter plots and summary statistics were computed for public and priva
 
 | Metric | Public (n=20) | Private (n=27) |
 |--------|--------------|----------------|
-| Mean graduation rate | — | — |
-| Mean SAT total | — | — |
-| Graduation rate range | — | — |
-
-*(See `notebooks/analysis.ipynb` for computed values.)*
+| Mean graduation rate (SD) | 49.1% (18.0) | 72.9% (16.0) |
+| Graduation rate range | 25–95% | 39–100% |
+| Mean SAT total (SD) | 966.6 (121.7) | 1036.4 (148.5) |
+| SAT total range | 785–1240 | 780–1410 |
 
 ---
 
@@ -64,7 +66,17 @@ graduation_rate ~ sat_total    [Private only]
 
 This allows comparison of intercepts and slopes across sectors without imposing any interaction constraint.
 
-### 4.3 ANCOVA-Style Interaction Model
+### 4.3 Additive Model (Main Analysis)
+
+A single model with a common SAT slope and a sector term was fit to all 47 schools:
+
+```
+graduation_rate ~ sat_total + sector
+```
+
+The sector coefficient is the difference in graduation rate between public and private institutions at the same SAT score. The model assumes equal slopes, which Section 4.4 tests.
+
+### 4.4 ANCOVA-Style Interaction Model
 
 A single model with an interaction term was fit to formally test whether the slopes differ across sectors:
 
@@ -74,13 +86,24 @@ graduation_rate ~ sat_total + sector + sat_total:sector
 
 The interaction term coefficient (`sat_total:sector`) captures the slope difference between public and private institutions. A significant p-value (< 0.05) would indicate that sector moderates the SAT–graduation relationship.
 
-### 4.4 Sensitivity Analysis
+### 4.5 Sensitivity Analysis
 
-To assess robustness, the full analysis was repeated excluding the five records with imputed SAT values (`sat_imputed = 1`). Results were compared to the full-sample analysis.
+To assess robustness, the full analysis was repeated excluding all nine records with imputed SAT values (`sat_imputed = 1`). Results were compared to the full-sample analysis.
 
 ---
 
 ## 5. Results
+
+### Main Result: Additive Model
+
+| Term | Coefficient | 95% CI | p-value |
+|------|-------------|--------|---------|
+| `sector[Public]` | −18.51 | −26.76 to −10.25 | < 0.001 |
+| `sat_total` | +0.0756 | +0.0463 to +0.1049 | < 0.001 |
+
+R² = 0.589, n = 47.
+
+**At the same SAT score, public colleges graduate about 18.5 percentage points fewer students than private colleges (p < 0.001).**
 
 ### Pearson Correlation
 
@@ -98,23 +121,43 @@ Both correlations are statistically significant (α = 0.05), indicating a meanin
 | Public | −51.385 | +0.1040 | Each +1 SAT point → +0.104 pp graduation rate |
 | Private | +8.939 | +0.0617 | Each +1 SAT point → +0.062 pp graduation rate |
 
-The public model's steeper slope suggests that SAT scores are more predictive of graduation outcomes among public institutions.
+The public slope is steeper in this sample, but the interaction test below shows that the difference is not statistically significant.
 
 ### Interaction Test
 
 | Term | Coefficient | p-value |
 |------|-------------|---------|
-| `sat_total:sector[Public]` | — | 0.175 |
+| `sat_total:sector[Public]` | +0.0423 | 0.175 |
 
 The interaction term is **not statistically significant** (p = 0.175 > 0.05). We fail to reject the null hypothesis that the slopes are equal across sectors. While public colleges exhibit a descriptively steeper slope, this difference is not reliably distinguishable from sampling variability given the current dataset size.
 
 ### Regression Diagnostics
 
-Residuals vs. Fitted, Q-Q plots, and Cook's Distance were inspected for each model. No severe violations of linearity, homoscedasticity, or normality were detected. No high-leverage outliers with disproportionate influence were identified (all Cook's Distance values < 0.5).
+Residuals vs. Fitted and Q-Q plots were inspected for the interaction model and show no severe violations of linearity, homoscedasticity, or normality. Cook's Distance was computed for every model:
+
+| Model | Largest Cook's Distance | School |
+|-------|-------------------------|--------|
+| Additive | 0.21 | United States Military Academy |
+| Interaction | 0.37 | University of Missouri at Rolla |
+| Public only | 0.75 | University of Missouri at Rolla |
+| Private only | 0.25 | California Institute of Technology |
+
+University of Missouri at Rolla (SAT 1202, graduation rate 49%) has a strong influence on the public-only slope and on the interaction test. Without it, the additive gap barely changes (−17.1 points, p < 0.001), but the interaction p-value falls from 0.175 to 0.034. There is no reason to treat this record as an error, so it stays in the analysis. The main result is robust to it; the non-significant interaction is not, and should be read with caution.
 
 ### Sensitivity Analysis
 
-Excluding imputed records (n = 42) yielded consistent direction and magnitude of coefficients, supporting the robustness of findings to the imputation assumption.
+Excluding all nine imputed records (n = 38: 13 public, 25 private) gave coefficients with the same direction and similar magnitude:
+
+| Quantity | Full sample (n = 47) | Observed SAT only (n = 38) |
+|----------|----------------------|----------------------------|
+| Public: r (p-value) | 0.701 (0.0006) | 0.719 (0.0057) |
+| Public: slope | +0.1040 | +0.1082 |
+| Private: r (p-value) | 0.572 (0.0018) | 0.553 (0.0042) |
+| Private: slope | +0.0617 | +0.0581 |
+| Additive model: public gap (p-value) | −18.51 (< 0.001) | −17.06 (0.0013) |
+| Interaction p-value | 0.175 | 0.163 |
+
+The findings do not depend on the imputed scores.
 
 ---
 
@@ -124,17 +167,21 @@ Excluding imputed records (n = 42) yielded consistent direction and magnitude of
 
 2. **Cross-sectional design** — This analysis is observational and cross-sectional. Causal claims about SAT scores *causing* higher graduation rates are not supported.
 
-3. **SAT imputation** — Concordance-based ACT-to-SAT conversion introduces measurement error for the five affected institutions.
+3. **SAT imputation** — The source imputed SAT scores from average ACT scores by an undocumented method, which introduces measurement error for the nine affected institutions.
 
 4. **Omitted variables** — Many institutional factors correlated with both SAT scores and graduation rates (selectivity, endowment, student support services) are not included. Coefficients should not be interpreted as causal effects.
 
-5. **Temporal scope** — Data represent a single time point; trends over time are not captured.
+5. **Temporal scope** — The data are from the mid-1990s and represent a single period; trends over time are not captured. The source spreadsheet does not state a year.
+
+6. **SAT scale** — Scores are on the scale used before the 1995 recentering. They are not comparable with current SAT scores, so no prediction is made for any institution from its current score.
 
 ---
 
 ## 7. Conclusion
 
-SAT total scores are significantly positively associated with 6-year graduation rates in both public and private U.S. colleges. The association is descriptively stronger among public institutions (r = 0.70 vs. r = 0.57), and the public-sector regression model shows a steeper slope. However, a formal test of the slope difference (ANCOVA interaction, p = 0.175) does not reach statistical significance, leaving open the question of whether sector truly moderates this relationship — a question better addressed with a larger dataset.
+At the same SAT score, public colleges in this sample graduate about 18.5 percentage points fewer students than private colleges (additive model, p < 0.001). The gap remains when the nine schools with imputed SAT scores are excluded (−17.1 points, p = 0.001). SAT total is positively associated with graduation rates in both sectors.
+
+The SAT slope is steeper among public colleges in this sample, but the difference is not statistically significant (interaction p = 0.175), so the data do not show that sector changes the SAT–graduation relationship. The design is observational: the gap may reflect factors that were not measured, not sector itself.
 
 ---
 
